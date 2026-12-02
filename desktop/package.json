@@ -1,0 +1,103 @@
+{
+ "name": "aura-pc",
+ "productName": "Aura",
+ "version": "0.76.0",
+ "description": "Aura PC desktop app (local Arabic assistant)",
+ "main": "main.js",
+ "author": {
+  "name": "Aura",
+  "email": "noreply@example.invalid"
+ },
+ "license": "UNLICENSED",
+ "private": true,
+ "scripts": {
+  "start": "electron ."
+ },
+ "devDependencies": {
+  "electron": "^33.4.0",
+  "electron-builder": "^25.1.8"
+ },
+ "homepage": "https://github.com/aura-app",
+ "build": {
+  "appId": "com.example.aura.pc",
+  "productName": "Aura",
+  "copyright": "Aura",
+  "directories": {
+   "output": "dist"
+  },
+  "files": [
+   "main.js",
+   "app/**/*",
+   "build/icon.png",
+   "package.json"
+  ],
+  "asar": true,
+  "compression": "normal",
+  "electronLanguages": [
+   "en-US",
+   "ar"
+  ],
+  "win": {
+   "target": [
+    {
+     "target": "zip",
+     "arch": [
+      "x64"
+     ]
+    },
+    {
+     "target": "nsis",
+     "arch": [
+      "x64"
+     ]
+    }
+   ],
+   "icon": "build/icon.ico",
+   "signAndEditExecutable": false,
+   "artifactName": "Aura-${version}-win-x64.${ext}"
+  },
+  "nsis": {
+   "oneClick": false,
+   "perMachine": false,
+   "allowToChangeInstallationDirectory": true,
+   "createDesktopShortcut": true,
+   "createStartMenuShortcut": true,
+   "deleteAppDataOnUninstall": false,
+   "artifactName": "Aura-Setup-${version}.${ext}"
+  },
+  "linux": {
+   "target": [
+    {
+     "target": "AppImage",
+     "arch": [
+      "x64"
+     ]
+    },
+    {
+     "target": "deb",
+     "arch": [
+      "x64"
+     ]
+    }
+   ],
+   "icon": "build/icon.png",
+   "category": "Utility",
+   "maintainer": "Aura <noreply@example.invalid>",
+   "synopsis": "Aura PC, local Arabic assistant",
+   "artifactName": "Aura-${version}-linux-x64.${ext}"
+  },
+  "deb": {
+   "depends": [
+    "libgtk-3-0",
+    "libnotify4",
+    "libnss3",
+    "libxss1",
+    "libxtst6",
+    "xdg-utils",
+    "libatspi2.0-0",
+    "libuuid1",
+    "libsecret-1-0"
+   ]
+  }
+ }
+}
